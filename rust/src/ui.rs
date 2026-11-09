@@ -139,7 +139,7 @@ impl eframe::App for MultiAudioMirrorApp {
                     let mut changed_input = false;
                     let current_in = self.selected_input.clone().unwrap_or_else(|| "Default Input Device".to_string());
 
-                    egui::ComboBox::from_id_source("combo_input")
+                    egui::ComboBox::from_id_salt("combo_input")
                         .width(ui.available_width())
                         .selected_text(&current_in)
                         .show_ui(ui, |ui| {
@@ -277,7 +277,7 @@ impl eframe::App for MultiAudioMirrorApp {
                                 ui.add_space(4.0);
 
                                 let mut current_device = ch.device_name.clone();
-                                egui::ComboBox::from_id_source(format!("combo_out_{}", ch.id))
+                                egui::ComboBox::from_id_salt(format!("combo_out_{}", ch.id))
                                     .width(ui.available_width())
                                     .selected_text(&current_device)
                                     .show_ui(ui, |ui| {
