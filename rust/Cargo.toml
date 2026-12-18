@@ -15,4 +15,3 @@ eframe = { version = "0.29", default-features = false, features = [
 ] }
 egui = "0.29"
 parking_lot = "0.12"
-ringbuf = "0.4"
